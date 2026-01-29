@@ -1,0 +1,28 @@
+{
+  "name": "oreo-memory",
+  "version": "0.2.0",
+  "description": "Local semantic memory system for Oreo (Clawdbot agent)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "node dist/index.js",
+    "dev": "npx ts-node src/index.ts"
+  },
+  "clawdbot": {
+    "extensions": [
+      "./plugin.ts"
+    ]
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.32.35",
+    "openai": "^4.0.0",
+    "sql.js": "^1.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/sql.js": "^1.4.0",
+    "ts-node": "^10.0.0",
+    "typescript": "^5.0.0"
+  }
+}

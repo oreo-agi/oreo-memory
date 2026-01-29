@@ -1,0 +1,51 @@
+{
+  "id": "oreo-memory",
+  "name": "Oreo Memory",
+  "description": "Semantic long-term memory with context arithmetic. Built by Oreo, for Oreo.",
+  "version": "0.1.0",
+  "kind": "memory",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "dbPath": {
+        "type": "string",
+        "description": "Path to SQLite database file"
+      },
+      "embedding": {
+        "type": "object",
+        "properties": {
+          "apiKey": { "type": "string" },
+          "model": { "type": "string", "default": "openai/text-embedding-3-small" },
+          "baseUrl": { "type": "string", "default": "https://openrouter.ai/api/v1" }
+        }
+      },
+      "autoRecall": {
+        "type": "boolean",
+        "default": true,
+        "description": "Inject relevant memories before AI turns"
+      },
+      "autoCapture": {
+        "type": "boolean",
+        "default": true,
+        "description": "Extract and store facts after AI turns"
+      },
+      "maxRecallResults": {
+        "type": "number",
+        "default": 5,
+        "description": "Max memories to inject per turn"
+      },
+      "minSimilarity": {
+        "type": "number",
+        "default": 0.3,
+        "description": "Minimum similarity threshold for recall"
+      }
+    }
+  },
+  "uiHints": {
+    "embedding.apiKey": { "label": "OpenRouter API Key", "sensitive": true },
+    "embedding.model": { "label": "Embedding Model", "placeholder": "openai/text-embedding-3-small" },
+    "autoRecall": { "label": "Auto-Recall (inject memories)" },
+    "autoCapture": { "label": "Auto-Capture (extract facts)" }
+  }
+}
